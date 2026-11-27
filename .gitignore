@@ -1,0 +1,21 @@
+# Local-only / runtime artifacts
+profile.json
+.env
+*.key
+*.secret
+*.token
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs, state, binaries
+logs/
+state/
+local/
+*.log
+*.gguf
+*.bin
+
+# OS
+.DS_Store

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "profile": "inkling-2-mini-splash-official-dflash2",
+  "operatingMode": "serial-one-model-at-a-time",
+  "host": "127.0.0.1",
+  "port": 8000,
+  "modelId": "inkling-2-mini",
+  "context": 262144,
+  "maxContext": 1048576,
+  "parallel": 4,
+  "device": "AppleSilicon",
+  "engine": {
+    "name": "Splash",
+    "testedVersion": "1.7.3",
+    "homebrewFormula": "incoai/tap/splash",
+    "requires": "macOS 26.4 or later, Apple M3 or newer",
+    "note": "Splash is the only install: Homebrew formula, no sudo, its own Python. Every number in this repo was measured with the tested version."
+  },
+  "splash": {
+    "offline": true,
+    "noWebui": true,
+    "maxMemory": "36G",
+    "kvFormat": "int8",
+    "activations": "bf16",
+    "persistentCache": true,
+    "idleRelease": "off",
+    "verifyRows": "auto",
+    "note": "The launch flags of record. scripts/start.sh composes `splash serve` from these values and the artifacts below. --verify-rows auto is Splash's default and is not passed; any other value is passed as --verify-rows. The DFlash2 draft is the one Splash selects for the Inkling 2 Mini family, from the pinned draft snapshot."
+  },
+  "memory": {
+    "ramTierGb": 48,
+    "gpuWiredLimitMb": 0,
+    "kvPageTokens": 32,
+    "kvPageBytes": 3244032,
+    "kvSlimPageBytes": 540672,
+    "kvFloorPages": 97,
+    "measured": {
+      "fixedRuntimeGiB": 19.79,
+      "dynamicBudgetGiB": 16.21,
+      "kvCapacityTokens": 1000480,
+      "kvCapacityGiB": 16.08
+    },
+    "note": "48 GB is the only measured tier. The plan is Splash's `/status` memory plan at --max-memory 36G on the test machine under the macOS default GPU wired limit (iogpu.wired_limit_mb = 0): recommended working set 37.44 GiB, automatic budget 36.44 GiB, so the explicit 36G governs. The plan was identical with the limit raised to 40960 MB. No admin step: no script changes a system setting. Scripts refuse less than 48 GB and warn above it."
+  },
+  "artifacts": {
+    "modelRepo": "thinkingmachines/Inkling-2-Mini",
+    "modelRevision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "draftRepo": "incoai/Inkling-2-Mini-DFlash2",
+    "draftRevision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+    "modelFiles": [
+      { "name": "chat_template.jinja", "bytes": 6868, "sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc" },
+      { "name": "config.json", "bytes": 2722, "sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2" },
+      { "name": "model-00001-of-00001.safetensors", "bytes": 19526019168, "sha256": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1" },
+      { "name": "model.safetensors.index.json", "bytes": 109300, "sha256": "c1631065b7b00787993522dddc66a68b3abee869192977fb3dcb796e63bc5838" },
+      { "name": "processor_config.json", "bytes": 461, "sha256": "d7350adce18c8be4b607f261c8f0f7eabbf720bb7aaf648a43d4f8372bbacc2d" },
+      { "name": "special_tokens_map.json", "bytes": 529, "sha256": "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0" },
+      { "name": "tokenizer.json", "bytes": 26178678, "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6" },
+      { "name": "tokenizer_config.json", "bytes": 13235, "sha256": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636" }
+    ],
+    "draftFiles": [
+      { "name": "config.json", "bytes": 1311, "sha256": "d094e435eb939e01fca6297f637c5af35e3da4b552f8e1ab0a181cd278a1cefa" },
+      { "name": "model.safetensors", "bytes": 989975616, "sha256": "217980ab00d116693fa5946df7bbfd967caf5fac1f529afd541fbd470ddb54ee" }
+    ],
+    "artifactsNote": "Exactly the files Splash 1.7.3 downloaded on the test machine, at the pinned commits. Splash downloads them anonymously from huggingface.co at those commits; bootstrap.sh then checks every file against its size and sha256 value, and Splash installs from the Hub cache with --offline. Model and draft are Apache-2.0 upstream; this repo redistributes neither."
+  },
+  "api": {
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "apiKeyEnv": "SPLASH_API_KEY",
+    "apiKeyMustStayOutsideRepository": true
+  },
+  "capacity": {
+    "configuredContextTokens": 262144,
+    "measuredKvTokenCapacity": 1000480,
+    "largestBenchmarkPromptTokens": 260033,
+    "benchmarkRuns": 3,
+    "benchmarkCompletionTokens": 400,
+    "benchmarkConcurrency": 4,
+    "note": "The server of record caps context at 262,144 (256K) with --max-context, though the KV pool at --max-memory 36G holds 1,000,480 tokens. results/sparkdash-2026-11-26.json holds the benchmark: three decode jobs per prompt type, prose and code, up to four concurrent streams, and one prefill job up to a 260,033-token prompt."
+  },
+  "safety": {
+    "launchRequiresLoopback": true,
+    "launchRequiresPinnedRevisions": true,
+    "apiKeyMustStayOutsideRepository": true
+  }
+}

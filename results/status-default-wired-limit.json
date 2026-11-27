@@ -1,0 +1,235 @@
+{
+  "what": "Splash /status memory sections for the serving configuration of record, read while the GPU wired limit was at the macOS default",
+  "captured_local": "2026-11-26T22:20:19+00:00",
+  "splash": "Splash 1.7.3",
+  "machine": {
+    "chip": "Apple M5 Pro",
+    "memory_gb": 48,
+    "macos": "26.4"
+  },
+  "gpu_wired_limit_mb": 0,
+  "launch_flags": "--max-memory 36G --max-context 262144 --max-concurrent-requests 4 --kv-format int8 --activations bf16 --persistent-cache --idle-release off",
+  "note": "A read-only GET /status from the server running on the test machine with this recipe's launch flags, started 2026-11-26 at 22:07 local time with the GPU wired limit at the macOS default; the sections below are copied unchanged. The bind address is omitted, since it does not affect the plan. The server instance that produced results/sparkdash-2026-11-26.json ran from 19:12 to 22:06 the same day under the same flags and limit and reported the same plan. Values labelled current or now are a snapshot taken while the server was in use.",
+  "status": {
+    "schema_version": 8,
+    "maximum_context_tokens": 262144,
+    "memory_plan": {
+      "valid": true,
+      "maximum_context_tokens": 1000465,
+      "device": {
+        "device_name": "Apple M5 Pro",
+        "macos_version": "26.4.0",
+        "apple_gpu_family": 10,
+        "gpu_core_count": 20,
+        "physical_memory_bytes": 51539607552,
+        "recommended_max_working_set_bytes": 40200896512,
+        "max_buffer_length_bytes": 30150672384,
+        "max_threadgroup_memory_bytes": 32768,
+        "max_threadgroup_width": 1024,
+        "has_unified_memory": true
+      },
+      "model": {
+        "model_name": "thinkingmachines/Inkling-2-Mini",
+        "maximum_context_tokens": 1010000,
+        "attention_layers": 48,
+        "kv_heads": 8,
+        "head_dimension": 128,
+        "kv_page_tokens": 32,
+        "kv_format": "int8",
+        "kv_elements_per_scale": 128,
+        "kv_page_bytes": 3244032,
+        "state_format": "fp32",
+        "memory": {
+          "target_weights_bytes": 18501140992,
+          "draft_weights_bytes": 428015616,
+          "vision_weights_bytes": 639844352,
+          "lane_state_bytes": 48431104,
+          "shared_prefill_bytes": 688848896,
+          "shared_decode_bytes": 181157888,
+          "pipeline_reserve_bytes": 268435456,
+          "runtime_overhead_reserve_bytes": 536870912,
+          "streamed_table_bytes": 0,
+          "ane_ffn_bytes": 0,
+          "state_staging_bytes": 4571136
+        }
+      },
+      "budget": {
+        "physical_memory_bytes": 51539607552,
+        "recommended_working_set_bytes": 40200896512,
+        "configured_memory_limit_bytes": 38654705664,
+        "working_set_margin_bytes": 1073741824,
+        "hard_budget_bytes": 38654705664,
+        "target_weights_bytes": 18501140992,
+        "draft_weights_bytes": 428015616,
+        "vision_weights_bytes": 639844352,
+        "maximum_batch_width": 4,
+        "default_lanes_context_tokens": 0,
+        "lane_state_bytes": 48431104,
+        "shared_prefill_bytes": 688848896,
+        "shared_decode_bytes": 181157888,
+        "pipeline_reserve_bytes": 268435456,
+        "runtime_overhead_reserve_bytes": 536870912,
+        "streamed_table_bytes": 0,
+        "ane_ffn_bytes": 0,
+        "state_staging_bytes": 4571136,
+        "host_held_back_bytes": 0,
+        "fixed_runtime_bytes": 21248885248,
+        "dynamic_budget_bytes": 17405820416,
+        "kv_page_tokens": 32,
+        "kv_page_bytes": 3244032,
+        "kv_extent_pages": 64,
+        "kv_extent_bytes": 207618048,
+        "kv_capacity_pages": 31265,
+        "kv_capacity_bytes": 17266900992,
+        "kv_capacity_tokens": 1000480,
+        "kv_index_page_bytes": 0,
+        "kv_window": {
+          "slim_page_bytes": 540672,
+          "floor_pages": 97
+        },
+        "kv_spill": null,
+        "context_bounds": {
+          "window": 1010000,
+          "resident": 1000465,
+          "spilled": 0,
+          "disk": 0,
+          "bound": "memory"
+        },
+        "minimum_dynamic_bytes": 256231424,
+        "minimum_required_bytes": 21505116672,
+        "deficit_bytes": 0
+      }
+    },
+    "memory_actual": {
+      "allocated_bytes": 32729940480,
+      "current_bytes": 32744554496,
+      "peak_bytes": 32744554496
+    },
+    "memory_governor": {
+      "limit_bytes": 38654705664,
+      "charged_bytes": 33535246848,
+      "headroom_bytes": 5119458816,
+      "growth_allowed": true,
+      "denied_reservations": 0,
+      "system_pressure": "normal",
+      "host_measurement_valid": true,
+      "host_available_bytes": 7714291712,
+      "host_reserve_bytes": 2147483648,
+      "host_spare_bytes": 5774082048,
+      "host_spare_reserve_bytes": 3607772525,
+      "host_headroom_bytes": 2166309523,
+      "host_telemetry": {
+        "phys_footprint_bytes": 33463744096,
+        "compressed_bytes": 224608256,
+        "file_backed_bytes": 3634528256,
+        "inactive_bytes": 5682020352,
+        "filecache_min_bytes": 4345446400
+      },
+      "accounts": [
+        {
+          "name": "fixed",
+          "floor_bytes": 0,
+          "current_bytes": 21248885248,
+          "cap_bytes": 21248885248,
+          "unit_bytes": 0,
+          "grows": 0,
+          "shrinks": 0
+        },
+        {
+          "name": "kv",
+          "floor_bytes": 0,
+          "current_bytes": 11488198656,
+          "cap_bytes": 11488198656,
+          "unit_bytes": 0,
+          "grows": 0,
+          "shrinks": 0
+        },
+        {
+          "name": "states",
+          "floor_bytes": 0,
+          "current_bytes": 798162944,
+          "cap_bytes": 798162944,
+          "unit_bytes": 0,
+          "grows": 0,
+          "shrinks": 0
+        },
+        {
+          "name": "vision_arena",
+          "floor_bytes": 0,
+          "current_bytes": 0,
+          "cap_bytes": 0,
+          "unit_bytes": 0,
+          "grows": 0,
+          "shrinks": 0
+        },
+        {
+          "name": "embeddings",
+          "floor_bytes": 0,
+          "current_bytes": 0,
+          "cap_bytes": 0,
+          "unit_bytes": 0,
+          "grows": 0,
+          "shrinks": 0
+        }
+      ],
+      "owed": {
+        "transfers": 0,
+        "bytes": 0,
+        "to_claims_bytes": 0,
+        "oldest_ms": 0
+      },
+      "claims": {
+        "waiting": 0,
+        "bytes": 0,
+        "oldest_ms": 0
+      },
+      "count_checks": {
+        "covered": 0,
+        "overcounted": 0,
+        "short_releases": 0
+      }
+    },
+    "kv": {
+      "block_tokens": 32,
+      "pages_allocated": 6528,
+      "pages_active": 0,
+      "extents_active": 0,
+      "active_bytes": 0,
+      "pages_cache": 6348,
+      "pages_free": 180,
+      "allocated_bytes": 11488198656,
+      "reclaimable_bytes": 34603008,
+      "extent_allocations": 102,
+      "extent_releases": 0,
+      "extent_allocate_max_ms": 13.825209,
+      "extent_release_max_ms": 0,
+      "extent_compactions": 0,
+      "pages_moved": 0,
+      "extent_compact_max_ms": 0,
+      "window": {
+        "window_pages": 32,
+        "trim": true,
+        "full_pages": 2888,
+        "slim_pages": 3460,
+        "slim_bytes": 1937768448,
+        "pinned_blocks": 5132,
+        "trimmed_pages": 1538,
+        "upgrades": 77,
+        "refused_states": 0
+      }
+    },
+    "metal": {
+      "healthy": true,
+      "failure_reason": "",
+      "pipelines_created_while_serving": 0
+    },
+    "thermal_state": "nominal",
+    "weights": {
+      "idle_release_seconds": null,
+      "released": false,
+      "restoring": false,
+      "restores": 0,
+      "restore_failures": 0
+    }
+  }
+}
